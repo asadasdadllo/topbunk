@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Bunk | Where Imagination Climbs Higher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; scroll-behavior: smooth; }
+        h1, h2, h3, .nav-link { font-family: 'Quicksand', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .soft-shadow { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); }
+        .chat-open { transform: scale(1); opacity: 1; pointer-events: all; }
+        .chat-closed { transform: scale(0.9); opacity: 0; pointer-events: none; }
+        .modal-active { display: flex !important; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .floating { animation: float 4s infinite ease-in-out; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-5xl">
+        <div class="glass soft-shadow rounded-full px-6 py-3 flex justify-between items-center border border-white/50">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <div class="bg-teal-500 p-2 rounded-xl text-white shadow-lg shadow-teal-200">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-slate-800">Top Bunk</span>
+            </div>
+            <div class="hidden md:flex gap-8 font-semibold text-slate-600">
+                <a href="#home" class="hover:text-teal-600 transition-all">Home</a>
+                <a href="#story" class="hover:text-teal-600 transition-all">Story</a>
+                <button onclick="openModal('modal-contact')" class="hover:text-teal-600 transition-all">Contact</button>
+            </div>
+            <button onclick="openModal('modal-about')" class="bg-slate-900 text-white px-6 py-2 rounded-full font-bold hover:bg-teal-600 transition-all active:scale-95">
+                About Us
+            </button>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex flex-col items-center justify-center pt-20 px-6 text-center">
+        <div class="max-w-3xl">
+            <h1 class="text-6xl md:text-8xl font-bold text-slate-900 mb-6 leading-tight">
+                Where imagination <br>
+                <span class="text-teal-500 italic">climbs higher.</span>
+            </h1>
+            <p class="text-xl text-slate-500 mb-10 max-w-xl mx-auto leading-relaxed">
+                Meet Ahyan and Aisha, the duo turning every bedtime into a grand adventure across the "Top Bunk" kingdom.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="document.getElementById('story').scrollIntoView()" class="px-8 py-4 bg-teal-500 text-white rounded-2xl font-bold text-lg shadow-xl shadow-teal-100 hover:scale-105 transition-all">
+                    The Story
+                </button>
+                <button onclick="openModal('modal-privacy')" class="px-8 py-4 bg-white text-slate-700 border border-slate-200 rounded-2xl font-bold text-lg hover:bg-slate-50 transition-all">
+                    Privacy Policy
+                </button>
+            </div>
+        </div>
+        <div class="mt-16 flex gap-8">
+            <div class="floating text-center">
+                <div class="w-24 h-24 bg-amber-100 rounded-3xl mb-3 flex items-center justify-center text-4xl shadow-inner border border-white">👦</div>
+                <p class="font-bold text-xs uppercase tracking-widest text-slate-400">Ahyan</p>
+            </div>
+            <div class="floating text-center" style="animation-delay: 0.5s;">
+                <div class="w-24 h-24 bg-sky-100 rounded-3xl mb-3 flex items-center justify-center text-4xl shadow-inner border border-white">👧</div>
+                <p class="font-bold text-xs uppercase tracking-widest text-slate-400">Aisha</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="story" class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-slate-50 p-8 md:p-16 rounded-[3rem] border border-slate-100 relative overflow-hidden">
+                <h2 class="text-4xl font-bold mb-8 text-slate-900">The Great Bunk Battle</h2>
+                <div class="text-xl leading-relaxed text-slate-600 space-y-6">
+                    <p>Ahyan and Aisha shared a room, but there was one big problem — <strong>only one top bunk.</strong> Every night turned into a mini battle. Ahyan would race up the ladder first, while Aisha argued she deserved it for making the bed.</p>
+                    <p>One evening, they settled it with a challenge. They built pillow forts, told stories, and realized... <span class="text-teal-600 font-semibold italic text-2xl block mt-4">"The best part wasn't the top bunk at all, it was sharing the adventure together."</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal-container" class="fixed inset-0 z-[100] bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-6">
+        <div class="bg-white w-full max-w-2xl rounded-[2.5rem] p-8 md:p-12 relative shadow-2xl animate-in zoom-in-95 duration-200">
+            <button onclick="closeModal()" class="absolute top-8 right-8 text-slate-400 hover:text-slate-900"><i data-lucide="x"></i></button>
+            
+            <div id="modal-about" class="hidden">
+                <h3 class="text-3xl font-bold mb-4">About Top Bunk</h3>
+                <p class="text-slate-600 mb-4">Top Bunk is a modern family brand dedicated to teaching kids the power of cooperation through storytelling. Created for Ahyan and Aisha, inspired by every sibling rivalry ever.</p>
+                <div class="grid grid-cols-2 gap-4 mt-6">
+                    <div class="p-4 bg-teal-50 rounded-2xl">
+                        <p class="font-bold text-teal-700">Mission</p>
+                        <p class="text-sm">Imagination without borders.</p>
+                    </div>
+                    <div class="p-4 bg-amber-50 rounded-2xl">
+                        <p class="font-bold text-amber-700">Team</p>
+                        <p class="text-sm">2 Characters, 1 Room.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modal-privacy" class="hidden">
+                <h3 class="text-3xl font-bold mb-4">Privacy Terms</h3>
+                <div class="text-slate-600 space-y-3 text-sm h-64 overflow-y-auto pr-4">
+                    <p><strong>1. Data Collection:</strong> We don't spy on your forts! We only collect basic contact info if you message Ahyan.</p>
+                    <p><strong>2. Usage:</strong> Your stories are yours. We use feedback to make the ladders safer and the stories better.</p>
+                    <p><strong>3. Cookies:</strong> Just the digital kind to remember if you like Ahyan's Irish jokes or not.</p>
+                </div>
+            </div>
+
+            <div id="modal-contact" class="hidden text-center">
+                <h3 class="text-3xl font-bold mb-4">Send us a Carrier Pigeon</h3>
+                <form onsubmit="handleContact(event)" class="space-y-4">
+                    <input type="text" placeholder="Your Name" class="w-full p-4 bg-slate-100 rounded-2xl outline-none focus:ring-2 ring-teal-500" required>
+                    <textarea placeholder="Your Message" class="w-full p-4 bg-slate-100 rounded-2xl outline-none focus:ring-2 ring-teal-500 h-32" required></textarea>
+                    <button type="submit" class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-8 right-8 z-[100] flex flex-col items-end">
+        <div id="chatWindow" class="chat-closed glass mb-4 w-[320px] h-[450px] rounded-[2rem] shadow-2xl overflow-hidden flex flex-col transition-all duration-300 origin-bottom-right border border-white">
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">🍀</span>
+                    <div><p class="font-bold text-sm">Ahyan (Irish Mode)</p><p class="text-[10px] text-slate-400">Online & Ready</p></div>
+                </div>
+                <button onclick="toggleChat()"><i data-lucide="minus" class="w-4 h-4"></i></button>
+            </div>
+            <div id="chatBox" class="flex-1 p-4 overflow-y-auto space-y-4 text-sm bg-white/50">
+                <div class="bg-white p-3 rounded-2xl rounded-tl-none border border-slate-100 shadow-sm max-w-[85%]">
+                    Top o' the mornin'! I'm Ahyan. Aisha is nappin', so I'm runnin' the show. What's on yer mind, lad?
+                </div>
+            </div>
+            <form onsubmit="chatAhyan(event)" class="p-4 bg-white border-t border-slate-100 flex gap-2">
+                <input id="chatInput" type="text" placeholder="Type here..." class="flex-1 outline-none text-sm px-2">
+                <button type="submit" class="bg-teal-500 text-white p-2 rounded-xl shadow-lg shadow-teal-100"><i data-lucide="send" class="w-4 h-4"></i></button>
+            </form>
+        </div>
+        <button onclick="toggleChat()" class="w-16 h-16 bg-slate-900 rounded-full text-white shadow-2xl flex items-center justify-center hover:scale-110 transition-transform">
+            <i data-lucide="message-circle" id="chatBtnIcon"></i>
+        </button>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Modal Logic
+        function openModal(id) {
+            document.getElementById('modal-container').classList.add('modal-active');
+            ['modal-about', 'modal-privacy', 'modal-contact'].forEach(mid => {
+                document.getElementById(mid).classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-container').classList.remove('modal-active');
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            alert("Grand! Your message has been sent to the top bunk. We'll get back to ya soon!");
+            closeModal();
+        }
+
+        // Chat Logic
+        function toggleChat() {
+            const win = document.getElementById('chatWindow');
+            win.classList.toggle('chat-closed');
+            win.classList.toggle('chat-open');
+        }
+
+        const irishLines = [
+            "Ah, that's grand! Just like a fresh pint of... apple juice!",
+            "Ye wouldn't believe the view from up here. I can see the whole of Dublin!",
+            "Stop yer blatherin' and tell me another story!",
+            "Aye, Aisha thinks she's the boss, but we know who really climbs the fastest.",
+            "That's a cracker! I'll have to tell that one to the pillows tonight.",
+            "Bless yer soul, that's the nicest thing anyone's said since the last tea party."
+        ];
+
+        function chatAhyan(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const box = document.getElementById('chatBox');
+            if(!input.value.trim()) return;
+
+            // User Message
+            box.innerHTML += `<div class="bg-teal-500 text-white p-3 rounded-2xl rounded-tr-none self-end ml-auto max-w-[85%] mb-2 shadow-md">${input.value}</div>`;
+            const val = input.value;
+            input.value = '';
+
+            // Ahyan Response
+            setTimeout(() => {
+                const reply = irishLines[Math.floor(Math.random() * irishLines.length)];
+                box.innerHTML += `<div class="bg-white p-3 rounded-2xl rounded-tl-none border border-slate-100 shadow-sm max-w-[85%] mb-2 animate-pulse italic text-slate-400">Ahyan is thinking...</div>`;
+                box.scrollTop = box.scrollHeight;
+                
+                setTimeout(() => {
+                    box.lastChild.remove();
+                    box.innerHTML += `<div class="bg-white p-3 rounded-2xl rounded-tl-none border border-slate-200 shadow-sm max-w-[85%] mb-2 animate-in slide-in-from-left-2"><strong>Ahyan:</strong> ${reply}</div>`;
+                    box.scrollTop = box.scrollHeight;
+                }, 1000);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
